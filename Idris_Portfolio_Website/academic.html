@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Page setup: Defines metadata, mobile scaling, page title, and the shared CSS file. -->
+    <meta charset="UTF-8">
+    <meta name="author" content="Muhammad Aniq Idris Bin Ahmad">
+    <meta name="description" content="Academic journey page showing Idris's education, internship, and project experience.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Idris Portfolio | Academic Journey</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Skip link: Lets keyboard users jump straight to the main page content. -->
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- Shared header: Contains the logo, mobile menu button, and main navigation links. -->
+    <header class="site-header">
+        <div class="header-inner">
+            <!-- Logo link: Returns users to the home page. -->
+            <a class="site-logo" href="index.html">
+                <img class="site-logo-icon" src="images/idris_portfolio_logo_transparent.png" alt="Idris logo">
+                <span class="site-logo-copy">
+                    <span class="logo-main">MUHAMMAD ANIQ IDRIS</span>
+                    <span class="logo-sub">Cybersecurity Student — UQ</span>
+                </span>
+            </a>
+
+            <!-- Mobile menu button: JavaScript uses this button to open and close the navigation on small screens. -->
+            <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-navigation">Menu</button>
+
+            <!-- Main navigation: Links the five portfolio pages together. JavaScript marks the current page as active. -->
+            <nav id="main-navigation" class="site-nav" aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="academic.html">Academic Journey</a>
+                <a href="achievements.html">Achievements</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Academic page main content: Shows Idris's education and experience in a timeline layout. -->
+    <main id="main-content" class="page-shell">
+        <!-- Page header: Gives this page its main title and short introduction. -->
+        <section class="page-header">
+            <h1 class="page-title">Academic <span class="gold-italic">Journey</span></h1>
+            <div class="title-rule"></div>
+            <p class="page-intro">The rigorous path of structured knowledge and practical experience.</p>
+        </section>
+
+        <!-- Timeline section: Lists each major academic or professional stage as a timeline item. -->
+        <section class="timeline" aria-label="Academic timeline">
+            <!-- Timeline item: Represents one stage in Idris's academic or professional journey. -->
+            <article class="timeline-item">
+                <div class="timeline-content">
+                    <span class="timeline-year">FEB 2025 - Present</span>
+                    <h2>The University of Queensland</h2>
+                    <p>
+                        Pursuing a Bachelor of Computer Science, majoring in Cybersecurity. Building practical skills across software security, defensive cybersecurity, AI security, network security, and secure systems, with sponsorship from Majlis Amanah Rakyat. I also continue my cultural journey at UQ by representing Malay heritage through bespoke traditional attire and silat performances.
+                    </p>
+                </div>
+                <div class="timeline-visual">
+                    <div class="visual-placeholder"><img src="images/idris_uq_campus.jpg" alt="UQ Campus"></div>
+                </div>
+            </article>
+
+            <article class="timeline-item">
+                <div class="timeline-content">
+                    <span class="timeline-year">JAN 2024 - MAY 2024</span>
+                    <h2>Internship at PETRONAS Digital</h2>
+                    <p>
+                        Completed an internship at PETRONAS Digital Sdn. Bhd. within Product Delivery Downstream. Developed my Leave Management (myLM), an internal application built with OutSystems, and strengthened data workflow skills through Excel Power Query, PivotTables, and Power BI.
+                    </p>
+                </div>
+                <div class="timeline-visual">
+                    <div class="visual-placeholder"><img src="images/idris_internship_petronas_office.jpg" alt="PETRONAS Office"></div>
+                </div>
+            </article>
+
+            <article class="timeline-item">
+                <div class="timeline-content">
+                    <span class="timeline-year">JUL 2021 - JUN 2024</span>
+                    <h2>German-Malaysian Institute</h2>
+                    <p>
+                        Graduated with a Diploma in Engineering Technology, specialising in Electronics and Information Technology. Built a strong engineering foundation across programming, electronics, microcontrollers, networking, CAD, and practical real-world systems. This was also where I began my silat journey, later leading PSSGM-GMI in training, performances, competitions, and cultural programmes.
+                    </p>
+                </div>
+                <div class="timeline-visual">
+                    <div class="visual-placeholder"><img src="images/idris_gmi_graduation.jpg" alt="GMi Graduation"></div>
+                </div>
+            </article>
+
+            <article class="timeline-item">
+                <div class="timeline-content">
+                    <span class="timeline-year">JUL 2016 - APR 2021</span>
+                    <h2>Ibrahim National Secondary School</h2>
+                    <p>
+                        Developed leadership through academics, sports, and the School Police Cadet Unit, progressing from Constable to Sub-Inspector through cadet camps and assessments. Captained field hockey, represented the school in rugby, football, and track and field, and stood up for students facing bullying or unfair treatment, helping shape a lasting culture of courage, respect, and accountability.
+                    </p>
+                </div>
+                <div class="timeline-visual">
+                    <div class="visual-placeholder"><img src="images/idris_ibrahim_national_secondary_school.jpg" alt="Ibrahim National Secondary School"></div>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <!-- Shared footer: Shows copyright information and reminds users where attributions are stored. -->
+    <footer class="site-footer">
+        <p>&copy; 2026 Muhammad Aniq Idris Bin Ahmad. Sources and attributions are included in the files folder.</p>
+    </footer>
+
+    <!-- Shared JavaScript file: Adds the mobile menu, active nav state, achievement deck, and form validation. -->
+    <script src="js/script.js"></script>
+</body>
+</html>

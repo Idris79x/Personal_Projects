@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Page setup: Defines metadata, mobile scaling, page title, and the shared CSS file. -->
+    <meta charset="UTF-8">
+    <meta name="author" content="Muhammad Aniq Idris Bin Ahmad">
+    <meta name="description" content="Achievements page showing selected milestones in Idris's academic, professional, and leadership journey.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Idris Portfolio | Achievements</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Skip link: Lets keyboard users jump straight to the main page content. -->
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- Shared header: Contains the logo, mobile menu button, and main navigation links. -->
+    <header class="site-header">
+        <div class="header-inner">
+            <!-- Logo link: Returns users to the home page. -->
+            <a class="site-logo" href="index.html">
+                <img class="site-logo-icon" src="images/idris_portfolio_logo_transparent.png" alt="Idris logo">
+                <span class="site-logo-copy">
+                    <span class="logo-main">MUHAMMAD ANIQ IDRIS</span>
+                    <span class="logo-sub">Cybersecurity Student — UQ</span>
+                </span>
+            </a>
+
+            <!-- Mobile menu button: JavaScript uses this button to open and close the navigation on small screens. -->
+            <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-navigation">Menu</button>
+
+            <!-- Main navigation: Links the five portfolio pages together. JavaScript marks the current page as active. -->
+            <nav id="main-navigation" class="site-nav" aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="academic.html">Academic Journey</a>
+                <a href="achievements.html">Achievements</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Achievements page main content: Shows selected achievements through an interactive card deck. -->
+    <main id="main-content" class="page-shell">
+        <!-- Page header: Gives this page its main title and short introduction. -->
+        <section class="page-header">
+            <h1 class="page-title">Selected <span class="gold-italic">Achievements</span></h1>
+            <div class="title-rule"></div>
+            <p class="page-intro">Milestones that define my commitment to technology, leadership, and growth.</p>
+        </section>
+
+        <!-- Achievement deck section: The cards and detail panel are updated by JavaScript in script.js. -->
+        <section class="achievement-layout" aria-label="Achievement card deck">
+            <!-- Card deck: Contains the achievement cards. JavaScript changes their order using data-position. -->
+            <div class="card-deck">
+                <article class="achievement-card" data-position="0">
+                    <div class="achievement-card-image">
+                        <div class="visual-placeholder"><img src="images/idris_gmi_best_project_award.jpg" alt="Best Project Award"></div>
+                    </div>
+                    <div class="achievement-card-overlay"></div>
+                    <div class="achievement-card-action">Next Achievement</div>
+                </article>
+
+                <article class="achievement-card" data-position="1">
+                    <div class="achievement-card-image">
+                        <div class="visual-placeholder"><img src="images/idris_mara_scholarship.jpg" alt="MARA Scholarship"></div>
+                    </div>
+                    <div class="achievement-card-overlay"></div>
+                    <div class="achievement-card-action">Next Achievement</div>
+                </article>
+
+                <article class="achievement-card" data-position="2">
+                    <div class="achievement-card-image">
+                        <div class="visual-placeholder"><img src="images/idris_exco_pssgm_gmiedit.png" alt="EXCO PSSGM-GMI"></div>
+                    </div>
+                    <div class="achievement-card-overlay"></div>
+                    <div class="achievement-card-action">Next Achievement</div>
+                </article>
+
+                <article class="achievement-card" data-position="3">
+                    <div class="achievement-card-image">
+                        <div class="visual-placeholder"><img src="images/idris_uq_academic_tutor.jpg" alt="UQ Academic Tutor"></div>
+                    </div>
+                    <div class="achievement-card-overlay"></div>
+                    <div class="achievement-card-action">Next Achievement</div>
+                </article>
+
+                <article class="achievement-card" data-position="4">
+                    <div class="achievement-card-image">
+                        <div class="visual-placeholder"><img src="images/idris_petronas_internship.jpg" alt="PETRONAS Digital Internship"></div>
+                    </div>
+                    <div class="achievement-card-overlay"></div>
+                    <div class="achievement-card-action">Next Achievement</div>
+                </article>
+            </div>
+
+            <!-- Achievement detail panel: JavaScript updates this text when the active card changes. -->
+            <div class="achievement-detail">
+                <p class="sequence-label" id="achievement-category">Innovation and Engineering</p>
+                <h2 id="achievement-title">Best Project Award — Smart Parking</h2>
+                <p id="achievement-summary">
+                    Recognised for delivering a strong final year engineering project with practical impact.
+                </p>
+                <p id="achievement-details">
+                    This capstone project connected physical parking infrastructure to a cloud application.
+                </p>
+
+                <!-- Achievement metadata: These spans are updated by JavaScript, so their ids must stay the same. -->
+                <div class="meta-list">
+                    <div class="meta-item"><strong>Where:</strong> <span id="achievement-where">German-Malaysian Institute</span></div>
+                    <div class="meta-item"><strong>When:</strong> <span id="achievement-when">August 2024</span></div>
+                    <div class="meta-item"><strong>Role:</strong> <span id="achievement-who">Leader</span></div>
+                </div>
+
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Shared footer: Shows copyright information and reminds users where attributions are stored. -->
+    <footer class="site-footer">
+        <p>&copy; 2026 Muhammad Aniq Idris Bin Ahmad. Sources and attributions are included in the files folder.</p>
+    </footer>
+
+    <!-- Shared JavaScript file: Adds the mobile menu, active nav state, achievement deck, and form validation. -->
+    <script src="js/script.js"></script>
+</body>
+</html>

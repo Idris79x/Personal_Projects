@@ -1,0 +1,108 @@
+-------------------------------------------------------------------------
+==========
+References
+==========
+
+Design inspiration:
+Personal Portfolio Website Design. (n.d.). Dribbble. Retrieved April 5, 2026, from 
+    https://dribbble.com/shots/24978876-Personal-Portfolio-Website-Design
+    
+Syntax Studio. (2023, June 23). Build a Complete Responsive Personal Portfolio Website 
+    using HTML CSS JavaScript [Video recording]. 
+    https://www.youtube.com/watch?v=XRSQHkzrQGQ
+
+
+Course materials:
+- University of Queensland. (2026). DECO1400 Introduction to Web Design weekly lecture slides and practical materials. Blackboard.
+- University of Queensland. (2026). DECO1400 Website Implementation assessment specification. Blackboard.
+
+Image and media:
+- Most images used in this website are my own images. They were taken and edited by me.
+- The logo image used in the top-left navigation area was generated using ChatGPT. It was 
+then selected, downloaded, and used by me as part of the final website branding:
+    Logo image reference:
+    OpenAI. (2026). ChatGPT 5.5. Logo image generated for Idris Portfolio website.
+    Prompt used:
+    "I have a company name made for my portfolio website, it's called 'Idris Cypher', which when
+    pronounced, sounds like ' I'd Decipher '. Using a light gold, burgundy and emerald green colour,
+    help me create a transparent image logo that has an elegant theme on the left with a mix of 
+    cyber/tech design theme on the right. The left side of the logo should be burgundy while the right
+    side of the logo should be emerald green, then have small details with shades of light gold throughout
+    the logo. Then, put 'IDRIS CYPHER' below the logo itself, IDRIS is in burgundy while CYPHER is in emerald
+    green. The logo should also be inspired by a 'lock' or 'seal' to emphasize security"
+-------------------------------------------------------------------------
+==================
+AI Acknowledgement
+==================
+I acknowledge that I used generative AI tools to support my work in this Website Implementation assessment.
+ChatGPT was used to help explain and test parts of my HTML, CSS, and JavaScript. ChatGPT was also used to generate the logo image used in the final website navigation bar. Most other images used in the website are my own images, taken and edited by me.
+ChatGPT was used as a learning and review tool, not as a replacement for my own design decisions. I checked the suggestions, made changes where needed, and made the final decisions myself.
+
+ChatGPT helped with the following areas:
+
+1. HTML structure
+ChatGPT helped me review whether my HTML pages were consistent and well structured. This included checking the shared header, navigation, main content sections, footer, page titles, metadata, image alt text, and links between pages.
+The final HTML pages were organised and checked by me. The website content, page structure, and design choices are my own.
+
+2. CSS explanation and testing
+ChatGPT helped explain and review CSS used in the website, including:
+- CSS variables in the :root section
+- layout using grid and flex-style structure
+- responsive design using media queries
+- fixed header and mobile navigation styling
+- image sizing with object-fit and object-position
+- hover effects
+- transitions
+- animated circular rings on the home page
+- animated timeline line on the academic page
+- achievement card deck styling
+- contact page layout and form styling
+
+3. JavaScript explanation and testing
+ChatGPT helped explain and test the JavaScript used in the website. This included:
+- mobile navigation menu opening and closing
+- updating aria-expanded for accessibility
+- marking the active navigation link
+- controlling the achievement card deck
+- updating achievement text when the card changes
+- allowing keyboard interaction for the achievement cards
+- validating the contact form
+- showing error messages and a success message
+
+4. Accessibility and clarity
+ChatGPT helped me improve simple accessibility features, including:
+- the skip link
+- clearer alt text
+- aria-label on navigation
+- aria-controls and aria-expanded for the mobile menu
+- keyboard support for the achievement cards
+- clear form labels and error message areas
+
+5. Wording and readability
+ChatGPT helped refine some written explanations, comments, labels, and page wording so that the website text is clearer and easier to understand.
+All final wording was checked and accepted by me.
+
+Prompts and tasks used with ChatGPT:
+The following are examples of the kinds of prompts and tasks I used with ChatGPT during the Website Implementation process:
+- Check my HTML, CSS, and JavaScript files for consistency, structure, repeated code, and useless code.
+- Explain what specific CSS rules do in simple English.
+- Help me adjust colours so the burgundy colour is less bright.
+- Help me improve the layout and positioning of images.
+- Help me with testing my javascript component that handles the achievement deck of cards.
+- Help me check whether my JavaScript functions are meaningful for the assignment.
+- Explain what span means and whether I need to keep it.
+- Generate a logo image for my portfolio website.
+
+
+Third-party frameworks, plugins, and website builders:
+I did not use any website builder for the final Website Implementation.
+I did not use any third-party framework or plugin in the final submitted website. This means I did not use Bootstrap, Tailwind, React, Vue, jQuery, external JavaScript plugins, or CDN libraries.
+
+The final website was built using my own HTML, CSS, and vanilla JavaScript files:
+- index.html and other HTML pages
+- css/style.css
+- js/script.js
+- local image files inside the images folder
+
+No backend development was used.
+-------------------------------------------------------------------------

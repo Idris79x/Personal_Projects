@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Page setup: Defines metadata, mobile scaling, page title, and the shared CSS file. -->
+    <meta charset="UTF-8">
+    <meta name="author" content="Muhammad Aniq Idris Bin Ahmad">
+    <meta name="description" content="About page explaining Idris's story, future goals, and personal passions.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Idris Portfolio | About</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Skip link: Lets keyboard users jump straight to the main page content. -->
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- Shared header: Contains the logo, mobile menu button, and main navigation links. -->
+    <header class="site-header">
+        <div class="header-inner">
+            <!-- Logo link: Returns users to the home page. -->
+            <a class="site-logo" href="index.html">
+                <img class="site-logo-icon" src="images/idris_portfolio_logo_transparent.png" alt="Idris logo">
+                <span class="site-logo-copy">
+                    <span class="logo-main">MUHAMMAD ANIQ IDRIS</span>
+                    <span class="logo-sub">Cybersecurity Student — UQ</span>
+                </span>
+            </a>
+
+            <!-- Mobile menu button: JavaScript uses this button to open and close the navigation on small screens. -->
+            <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-navigation">Menu</button>
+
+            <!-- Main navigation: Links the five portfolio pages together. JavaScript marks the current page as active. -->
+            <nav id="main-navigation" class="site-nav" aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="academic.html">Academic Journey</a>
+                <a href="achievements.html">Achievements</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- About page main content: Explains Idris's story, future goals, and personal passions. -->
+    <main id="main-content" class="page-shell">
+        <!-- Page header: Gives this page its main title and short introduction. -->
+        <section class="page-header">
+            <h1 class="page-title">About <span class="gold-italic">Me</span></h1>
+            <div class="title-rule"></div>
+            <p class="page-intro">An exploration into what drives me beyond the screen.</p>
+        </section>
+
+        <!-- About cards section: Uses three cards to organise the page into story, goals, and passion. -->
+        <section class="about-grid" aria-label="About Idris">
+            <!-- About card: Presents one key part of Idris's identity with an image, text, and link. -->
+            <article class="about-card">
+                <div class="card-image">
+                    <img src="images/idris_my_story_visual.jpg" alt="Visual representing my story">
+                </div>
+                <div class="card-content">
+                    <h2>⌛ My Story 📖</h2>
+                    <p>
+                        Born and raised in Malaysia, I built my foundation in Electronics and Information 
+                        Technology before continuing my Computer Science journey at The University of 
+                        Queensland, majoring in Cybersecurity. My academic performance and long-term 
+                        commitment to professional growth led to government sponsorship through MARA, 
+                        giving me the opportunity to study internationally and represent Malaysian talent 
+                        abroad.
+                    </p>
+                    <a class="discover-more" href="academic.html">DISCOVER MORE</a>
+                </div>
+            </article>
+
+            <article class="about-card">
+                <div class="card-image">
+                    <img src="images/idris_future_goals_visual.jpg" alt="Visual representing future goals">
+                </div>
+                <div class="card-content">
+                    <h2>🚀 Future Goals 🎯</h2>
+                    <p>
+                        I am building toward a career in software security, defensive cybersecurity, 
+                        application security, SOC analysis, security automation, and AI security. My goal 
+                        is to become a security-focused software professional who can design secure, 
+                        ethical, and resilient systems. Over time, I hope to grow into leadership roles 
+                        where I can create meaningful change for the people I represent, even when the path seems difficult or 
+                        almost impossible.
+                    </p>
+                    <a class="discover-more" href="academic.html">DISCOVER MORE</a>
+                </div>
+            </article>
+
+            <article class="about-card">
+                <div class="card-image">
+                    <img src="images/idris_passion_visual.jpg" alt="Visual representing passion">
+                </div>
+                <div class="card-content">
+                    <h2>✨ Passion ❤️‍🔥</h2>
+                    <p>
+                       Beyond the screen, I blend technology, culture, and personal expression. 
+                       As someone rooted in Malay culture, I aim to carry my heritage forward 
+                       with pride while challenging the stereotype that technologists lack style 
+                       by showcasing this through vintage fashion from the 1920s to 1980s and a 
+                       small curated second-hand clothing business. To me, culture and style are 
+                       forms of self-expression, confidence, courage, and quiet leadership.
+                    </p>
+                    <a class="discover-more" href="academic.html">DISCOVER MORE</a>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <!-- Shared footer: Shows copyright information and reminds users where attributions are stored. -->
+    <footer class="site-footer">
+        <p>&copy; 2026 Muhammad Aniq Idris Bin Ahmad. Sources and attributions are included in the files folder.</p>
+    </footer>
+
+    <!-- Shared JavaScript file: Adds the mobile menu, active nav state, achievement deck, and form validation. -->
+    <script src="js/script.js"></script>
+</body>
+</html>

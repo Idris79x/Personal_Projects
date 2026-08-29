@@ -1,0 +1,1049 @@
+/*
+    DECO1400 Website Implementation
+    Main CSS file: css/style.css
+    Purpose: Controls the visual design for all HTML pages.
+
+    This file is grouped by purpose:
+    1. Global variables and base rules
+    2. Shared header, navigation, footer, and layout styles
+    3. Page-specific styles for Home, About, Academic, Achievements, and Contact
+    4. Animations and responsive design rules
+*/
+
+/* Global variables: Reusable colours, sizes, rounded corners, and shadows used across the whole site. */
+:root {
+    --colour-background: #0d0d0d;
+    --colour-surface: #1a1a1a;
+    --colour-surface-soft: rgba(26, 26, 26, 0.82);
+    --colour-text: #f5f0e8;
+    --colour-muted: #b8b0aa;
+    --colour-muted-dark: #77716d;
+    --colour-gold: #c5a46d;
+    --colour-gold-dark: #b0915d;
+    --colour-burgundy: #5b1825;
+    --colour-emerald: #0f4c3a;
+    --colour-border: rgba(255, 255, 255, 0.08);
+    --max-width: 1440px;
+    --radius-large: 1.5rem;
+    --radius-medium: 1rem;
+    --shadow-strong: 0 20px 70px rgba(0, 0, 0, 0.75);
+}
+
+/* Base reset: Makes element sizing more predictable across browsers. */
+* {
+    box-sizing: border-box;
+}
+
+/* Base page behaviour: Sets the starting font size and smooth scrolling. */
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+/* Body style: Sets the main font, background, text colour, and default line spacing for every page. */
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Inter, Arial, Helvetica, sans-serif;
+    background: var(--colour-background);
+    color: var(--colour-text);
+    line-height: 1.6;
+}
+
+/* Background glow layer: Adds the burgundy, emerald, and dark gradient behind the website. */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    background:
+        radial-gradient(circle at 5% 25%, rgba(91, 24, 37, 0.35), transparent 32%),
+        radial-gradient(circle at 95% 70%, rgba(15, 76, 58, 0.30), transparent 34%),
+        linear-gradient(90deg, rgba(91, 24, 37, 0.15), #0d0d0d 45%, rgba(15, 76, 58, 0.16));
+}
+
+/* Background grid layer: Adds a subtle grid texture behind the content. */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: 80px 80px;
+    opacity: 0.18;
+}
+
+/* Media default: Keeps images responsive and prevents unwanted inline gaps. */
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: inherit;
+}
+
+/* Form default: Makes buttons and form fields inherit the site font. */
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+/* Decorative hero rings: Shared base style for the animated circular rings on the home page. */
+.spin-ring,
+.spin-ring-large,
+.spin-ring-larger {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.spin-ring {
+    inset: -1rem;
+    border: 3px dashed rgba(197, 164, 109, 0.95);
+    box-shadow: 0 0 24px rgba(197, 164, 109, 0.95);
+    animation: spin 120s linear infinite;
+}
+
+.spin-ring-large {
+    inset: -2.7rem;
+    border: 3px dashed rgba(88, 24, 42, 0.72);
+    box-shadow: 0 0 38px rgba(88, 24, 42, 0.72);
+    animation: spinReverse 120s linear infinite;
+}
+
+.spin-ring-larger {
+    inset: -4.4rem;
+    border: 3px dashed rgba(15, 76, 58, 0.35);
+    box-shadow: 0 0 52px rgba(15, 76, 58, 0.35);
+    animation: spin 120s linear infinite;
+}
+
+/* Accessibility skip link: Hidden until focused, then lets keyboard users jump to the main content. */
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 1rem;
+    z-index: 100;
+    background: var(--colour-gold);
+    color: #000;
+    padding: 0.7rem 1rem;
+    border-radius: 0.5rem;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+/* Header and navigation: Shared across all pages. Controls the fixed header, logo, mobile menu, and page links. */
+
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 50;
+    background: rgba(13, 13, 13, 0.86);
+    border-bottom: 1px solid var(--colour-border);
+    backdrop-filter: blur(16px);
+}
+
+.site-header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(91, 24, 37, 0.25), transparent, rgba(15, 76, 58, 0.25));
+    pointer-events: none;
+}
+
+.header-inner {
+    position: relative;
+    z-index: 2;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    min-height: 5rem;
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.site-logo {
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.site-logo-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+}
+
+.site-logo-icon {
+    width: 5rem;
+    height: auto;
+    display: block;
+}
+
+.logo-main {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+    color: #fff;
+}
+
+.logo-sub {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--colour-muted);
+}
+
+.site-logo:hover .logo-main {
+    color: var(--colour-gold);
+}
+
+.menu-toggle {
+    border: 1px solid var(--colour-border);
+    background: rgba(0, 0, 0, 0.35);
+    color: var(--colour-text);
+    border-radius: 999px;
+    padding: 0.55rem 0.9rem;
+    cursor: pointer;
+}
+
+.site-nav {
+    display: none;
+    position: absolute;
+    top: 5rem;
+    left: 1rem;
+    right: 1rem;
+    flex-direction: column;
+    gap: 0.7rem;
+    padding: 1rem;
+    background: rgba(13, 13, 13, 0.98);
+    border: 1px solid var(--colour-border);
+    border-radius: 1rem;
+    box-shadow: var(--shadow-strong);
+}
+
+/* Open mobile navigation: JavaScript adds this class when the Menu button is clicked. */
+.site-nav.open {
+    display: flex;
+}
+
+.site-nav a {
+    text-decoration: none;
+    color: var(--colour-muted);
+    font-size: 0.92rem;
+    padding: 0.55rem 0;
+    transition: color 0.25s ease;
+}
+
+.site-nav a:hover,
+.site-nav a.active {
+    color: var(--colour-gold);
+}
+
+/* General layout: Shared content wrappers, headings, buttons, and footer used by multiple pages. */
+
+.page-shell {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 7.5rem 1.25rem 3rem;
+    min-height: 100vh;
+}
+
+.page-header {
+    max-width: 45rem;
+    margin: 0 auto 3.5rem;
+    text-align: center;
+}
+
+.page-title {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+}
+
+/* Gold italic highlight: Used inside headings to style only part of the text. */
+.gold-italic {
+    color: var(--colour-gold);
+    font-style: italic;
+}
+
+.title-rule {
+    width: 4rem;
+    height: 1px;
+    background: rgba(197, 164, 109, 0.55);
+    margin: 1.5rem auto;
+}
+
+.page-intro {
+    color: var(--colour-muted);
+    font-size: 1.05rem;
+    margin: 0;
+}
+
+.primary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    border: none;
+    border-radius: 999px;
+    padding: 0.9rem 1.4rem;
+    background: var(--colour-gold);
+    color: #000;
+    text-decoration: none;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.primary-button:hover {
+    transform: translateY(-2px);
+    background: var(--colour-gold-dark);
+    box-shadow: 0 0 28px rgba(197, 164, 109, 0.35);
+}
+
+.site-footer {
+    border-top: 1px solid var(--colour-border);
+    color: var(--colour-muted-dark);
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.9rem;
+}
+
+/* Image placeholders: Provides a styled background behind image areas and fallback spaces. */
+
+.visual-placeholder {
+    background:
+        radial-gradient(circle at 25% 20%, rgba(197, 164, 109, 0.34), transparent 26%),
+        radial-gradient(circle at 75% 75%, rgba(15, 76, 58, 0.35), transparent 30%),
+        linear-gradient(135deg, rgba(91, 24, 37, 0.55), rgba(20, 20, 20, 0.98));
+    border: 1px solid var(--colour-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(245, 240, 232, 0.82);
+    text-align: center;
+    padding: 1rem;
+    min-height: 12rem;
+}
+
+/* Home page: Styles the main hero introduction, portrait circle, hover label, and animated rings. */
+
+.hero-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    align-items: center;
+    min-height: calc(100vh - 10rem);
+}
+
+.hero-text {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-text::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: -10%;
+    transform: translateY(-50%);
+    width: 80%;
+    height: 80%;
+    background: rgba(91, 24, 37, 0.18);
+    filter: blur(90px);
+    z-index: -1;
+}
+
+.hero-title {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+}
+
+.hero-copy {
+    max-width: 38rem;
+    color: var(--colour-muted);
+    font-size: 1.1rem;
+    margin: 1.8rem 0;
+}
+
+.hero-visual-link {
+    display: block;
+    width: 100%;
+    max-width: min(90vw, 44rem);
+    position: relative;
+    text-decoration: none;
+    color: inherit;
+    align-self: center;
+    grid-column: span 6;
+}
+
+.hero-visual {
+    width: 100%;
+    max-width: 44rem;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.hero-visual::before {
+    content: "";
+    position: absolute;
+    width: 88%;
+    height: 88%;
+    border-radius: 999px;
+    background: rgba(15, 76, 58, 0.28);
+    filter: blur(95px);
+}
+
+/* Hero hover label: Appears when users hover over the circular portrait link. */
+.hero-visual-label {
+    position: absolute;
+    left: 50%;
+    bottom: 1.6rem;
+    transform: translateX(-50%) translateY(12px);
+    opacity: 0;
+    padding: 0.75rem 1.2rem;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.55);
+    color: #fff;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    transition: opacity 0.25s ease, transform 0.25s ease, background 0.25s ease;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.hero-visual-link:hover .hero-visual-label {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+.hero-visual-link:hover .hero-visual {
+    filter: brightness(1.1);
+}
+
+.hero-visual-link:hover .hero-circle {
+    box-shadow: 0 0 85px rgba(15, 76, 58, 0.2);
+}
+
+.hero-circle {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 1px solid rgba(91, 24, 37, 0.55);
+    box-shadow: 0 0 55px rgba(0, 0, 0, 0.8);
+    position: relative;
+    z-index: 2;
+}
+
+.hero-circle .visual-placeholder {
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+}
+
+.hero-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* About page: Styles the three cards for My Story, Future Goals, and Passion. */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+}
+
+.about-card {
+    background: var(--colour-surface-soft);
+    border: 1px solid var(--colour-border);
+    border-radius: var(--radius-large);
+    overflow: hidden;
+    min-height: 100%;
+    transition: transform 0.35s ease, border 0.35s ease, box-shadow 0.35s ease;
+}
+
+.about-card:hover {
+    transform: translateY(-0.5rem);
+    border-color: rgba(197, 164, 109, 0.35);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.about-card:nth-child(1):hover {
+    box-shadow: 0 20px 60px rgba(91, 24, 37, 0.35);
+}
+
+.about-card:nth-child(2):hover {
+    box-shadow: 0 20px 60px rgba(197, 164, 109, 0.25);
+}
+
+.about-card:nth-child(3):hover {
+    box-shadow: 0 20px 60px rgba(15, 76, 58, 0.32);
+}
+
+.card-image {
+    width: 100%;
+    height: 22rem;
+    overflow: hidden;
+    position: relative;
+    background: #111;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease, filter 0.4s ease;
+}
+
+/* My Story - lower the visible area */
+.about-card:nth-child(1) .card-image img {
+    object-position: center 20%;
+}
+
+/* Future Goals - balanced centre crop */
+.about-card:nth-child(2) .card-image img {
+    object-position: center 35%;
+}
+
+/* Passion - keep face and upper body visible */
+.about-card:nth-child(3) .card-image img {
+    object-position: center 32%;
+}
+
+.about-card:hover .card-image img {
+    transform: scale(1.03);
+}
+
+.card-image .visual-placeholder {
+    width: 100%;
+    height: 100%;
+    filter: grayscale(1);
+    transition: filter 0.4s ease, transform 0.6s ease;
+}
+
+.about-card:hover .visual-placeholder {
+    filter: grayscale(0);
+    transform: scale(1.05);
+}
+
+.card-content {
+    padding: 1.8rem;
+}
+
+.card-content h2,
+.card-content h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    color: #fff;
+}
+
+.card-content p {
+    color: var(--colour-muted);
+}
+
+.discover-more {
+    margin-top: 1.8rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--colour-border);
+    color: var(--colour-gold);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+/* Academic timeline: Styles the timeline cards, year badges, images, and desktop timeline line. */
+
+.timeline {
+    max-width: 58rem;
+    margin: 0 auto;
+    position: relative;
+}
+
+.timeline-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-bottom: 3rem;
+    padding: 1.25rem;
+    border: 1px solid var(--colour-border);
+    border-radius: var(--radius-large);
+    background: rgba(26, 26, 26, 0.55);
+}
+
+.timeline-year {
+    display: inline-block;
+    color: var(--colour-gold);
+    border: 1px solid rgba(197, 164, 109, 0.3);
+    border-radius: 999px;
+    box-shadow: 0 0 24px rgba(241, 176, 63, 0.45);
+    padding: 0.35rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+}
+
+.timeline-content h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    color: #fff;
+    margin: 1rem 0 0.5rem;
+}
+
+.timeline-content p {
+    color: var(--colour-muted);
+}
+
+.timeline-visual {
+    border-radius: var(--radius-large);
+    overflow: hidden;
+    opacity: 0.72;
+}
+
+.timeline-visual .visual-placeholder {
+    min-height: 15rem;
+    padding: 0; /* remove inner spacing so images can fill the area */
+}
+
+.timeline-visual .visual-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: inherit;
+}
+
+/* Achievement images: Makes achievement card images fill the card area without inner spacing. */
+.achievement-card-image .visual-placeholder {
+    padding: 0; /* remove inner spacing */
+}
+
+.achievement-card-image .visual-placeholder img,
+.timeline-visual .visual-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: inherit;
+}
+
+/* Achievements page: Styles the interactive card deck and the detail panel updated by JavaScript. */
+
+.achievement-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+.card-deck {
+    position: relative;
+    height: 34rem;
+    max-width: 32rem;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.achievement-card {
+    position: absolute;
+    inset: 0;
+    width: min(100%, 24rem);
+    height: 31rem;
+    margin: auto;
+    border-radius: 1.8rem;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: var(--colour-surface);
+    box-shadow: var(--shadow-strong);
+    transition: transform 0.45s ease, opacity 0.45s ease, filter 0.45s ease;
+}
+
+/* Active achievement card: The front card can be clicked or focused to move to the next achievement. */
+.achievement-card[data-position="0"] {
+    z-index: 5;
+    border-color: var(--colour-gold);
+    box-shadow: 0 0 45px rgba(197, 164, 109, 0.28);
+    cursor: pointer;
+}
+
+/* Stacked achievement cards: These positions create the layered deck effect behind the active card. */
+.achievement-card[data-position="1"] {
+    z-index: 4;
+    transform: translate(1.6rem, 0.8rem) rotate(6deg) scale(0.96);
+    filter: grayscale(0.35) brightness(0.8);
+}
+
+.achievement-card[data-position="2"] {
+    z-index: 3;
+    transform: translate(-1.8rem, 1.4rem) rotate(-8deg) scale(0.92);
+    filter: grayscale(0.55) brightness(0.68);
+}
+
+.achievement-card[data-position="3"] {
+    z-index: 2;
+    transform: translate(2.5rem, 2.2rem) rotate(12deg) scale(0.88);
+    filter: grayscale(0.7) brightness(0.58);
+}
+
+.achievement-card[data-position="4"] {
+    z-index: 1;
+    transform: translate(-2.5rem, 2.6rem) rotate(-12deg) scale(0.84);
+    filter: grayscale(0.85) brightness(0.5);
+}
+
+.achievement-card-image {
+    position: absolute;
+    inset: 0;
+}
+
+.achievement-card-image .visual-placeholder {
+    width: 100%;
+    height: 100%;
+}
+
+.achievement-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.45) 10%, rgba(0, 0, 0, 0.08) 45%, transparent 75%);
+    opacity: 0;
+    transition: opacity 0.25s ease, background 0.3s ease;
+    pointer-events: none;
+}
+
+.achievement-card-action {
+    position: absolute;
+    left: 1.5rem;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    padding: 0.9rem 1rem;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.42);
+    color: #fff;
+    text-align: center;
+    font-size: 0.95rem;
+    letter-spacing: 0.08em;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    pointer-events: none;
+}
+
+.achievement-card[data-position="0"]:hover .achievement-card-overlay,
+.achievement-card[data-position="0"]:focus-visible .achievement-card-overlay {
+    opacity: 1;
+}
+
+.achievement-card[data-position="0"]:hover .achievement-card-action,
+.achievement-card[data-position="0"]:focus-visible .achievement-card-action {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.achievement-card[data-position="0"]:focus-visible {
+    outline: 2px solid rgba(197, 164, 109, 0.9);
+    outline-offset: 0.35rem;
+}
+
+.achievement-detail {
+    max-width: 38rem;
+    margin: 0 auto;
+}
+
+.achievement-detail h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    margin: 0 0 1rem;
+}
+
+.achievement-detail p {
+    color: var(--colour-muted);
+}
+
+.meta-list {
+    display: grid;
+    gap: 0.85rem;
+    margin: 1.5rem 0;
+}
+
+.meta-item {
+    border-left: 2px solid var(--colour-gold);
+    padding-left: 0.9rem;
+    color: var(--colour-muted);
+}
+
+.meta-item strong {
+    color: #fff;
+}
+
+/* Contact page: Creates the two-column contact layout on larger screens. */
+.contact-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    gap: 3rem;
+    align-items: stretch;
+}
+
+.contact-form {
+    max-width: 36rem;
+    order: 1;
+}
+
+.contact-visual {
+    order: 2;
+    position: relative;
+    overflow: hidden;
+    border-radius: 1rem;
+    min-height: 0;
+}
+
+.contact-visual img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 70%;
+    display: block;
+    border-radius: inherit;
+}
+
+.contact-form h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2.6rem, 5vw, 4.2rem);
+    margin: 0 0 1rem;
+}
+
+.form-row {
+    margin-bottom: 1.2rem;
+}
+
+.form-row label {
+    display: block;
+    color: var(--colour-muted);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+}
+
+.form-row input,
+.form-row textarea {
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+    background: transparent;
+    color: #fff;
+    padding: 0.85rem 0;
+    outline: none;
+}
+
+.form-row input:focus,
+.form-row textarea:focus {
+    border-bottom-color: var(--colour-gold);
+}
+
+/* Form feedback: JavaScript writes validation errors into these message areas. */
+.error-message {
+    color: #ff9aa8;
+    min-height: 1.2rem;
+    font-size: 0.85rem;
+    margin: 0.25rem 0 0;
+}
+
+/* Form success message: JavaScript writes the success message here after valid submission. */
+.form-result {
+    color: var(--colour-gold);
+    margin-top: 1rem;
+}
+
+.contact-links {
+    margin-top: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    color: var(--colour-muted-dark);
+}
+
+.contact-links a {
+    text-decoration: none;
+}
+
+.contact-links a:hover {
+    color: var(--colour-gold);
+}
+
+/* Utility */
+
+.hide {
+    display: none;
+}
+
+/* Animations: Defines reusable motion effects for the hero rings and academic timeline line. */
+/* Spins elements clockwise. Used by .spin-ring and .spin-ring-larger. */
+@keyframes spin {
+    from {
+        transform: rotate(0);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Spins elements anti-clockwise. Used by .spin-ring-large. */
+@keyframes spinReverse {
+    from {
+        transform: rotate(360deg);
+    }
+
+    to {
+        transform: rotate(0);
+    }
+}
+
+/* Moves the dashed timeline background upward to create a flowing timeline effect. */
+@keyframes timelineFlowUp {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 0 -24px;
+    }
+}
+
+/* Responsive design: Changes layout when the browser width changes. */
+
+/* Tablet and desktop layout: Shows full navigation and changes single-column layouts into multi-column layouts. */
+@media only screen and (min-width: 760px) {
+    .menu-toggle {
+        display: none;
+    }
+
+    .site-nav {
+        position: static;
+        display: flex;
+        flex-direction: row;
+        padding: 0;
+        border: none;
+        background: transparent;
+        box-shadow: none;
+        gap: 1.6rem;
+    }
+
+    .page-shell {
+        padding: 8rem 2rem 4rem;
+    }
+
+    .hero-layout {
+        grid-template-columns: repeat(12, 1fr);
+    }
+
+    .hero-text {
+        grid-column: span 6;
+    }
+
+    .hero-visual-link {
+        grid-column: span 6;
+    }
+
+    .about-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .timeline::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: 2px;
+        transform: translateX(-50%);
+        box-shadow: 0 0 24px rgba(197, 164, 109, 0.35);
+        background: repeating-linear-gradient(to top, rgba(197, 164, 109, 0.95) 0, rgba(197, 164, 109, 0.95) 3px, transparent 3px, transparent 9px);
+        background-size: 100% 12px;
+        animation: timelineFlowUp 0.45s linear infinite;
+    }
+
+    .timeline-item {
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        border: none;
+        background: transparent;
+        padding: 0;
+        gap: 4rem;
+    }
+
+    .timeline-item:nth-child(even) .timeline-content {
+        order: 2;
+    }
+
+    .timeline-item:nth-child(even) .timeline-visual {
+        order: 1;
+    }
+
+    .achievement-layout {
+        grid-template-columns: minmax(20rem, 32rem) 1fr;
+    }
+}
+
+/* Wide desktop layout: Adds more side spacing and slightly enlarges the logo text. */
+@media only screen and (min-width: 1100px) {
+    .header-inner {
+        padding-left: 3rem;
+        padding-right: 3rem;
+    }
+
+    .page-shell {
+        padding-left: 3rem;
+        padding-right: 3rem;
+    }
+
+    .logo-main {
+        font-size: 1.2rem;
+    }
+}
+
+/* Small screen contact layout: Stacks the contact form and image vertically on mobile. */
+@media screen and (max-width: 768px) {
+    .contact-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-form {
+        order: 1;
+        max-width: 100%;
+    }
+
+    .contact-visual {
+        order: 2;
+        min-height: 24rem;
+    }
+}

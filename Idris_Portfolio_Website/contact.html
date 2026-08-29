@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Page setup: Defines metadata, mobile scaling, page title, and the shared CSS file. -->
+    <meta charset="UTF-8">
+    <meta name="author" content="Muhammad Aniq Idris Bin Ahmad">
+    <meta name="description" content="Contact page for Idris's portfolio website with a JavaScript-validated contact form.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Idris Portfolio | Contact</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Skip link: Lets keyboard users jump straight to the main page content. -->
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- Shared header: Contains the logo, mobile menu button, and main navigation links. -->
+    <header class="site-header">
+        <div class="header-inner">
+            <!-- Logo link: Returns users to the home page. -->
+            <a class="site-logo" href="index.html">
+                <img class="site-logo-icon" src="images/idris_portfolio_logo_transparent.png" alt="Idris logo">
+                <span class="site-logo-copy">
+                    <span class="logo-main">MUHAMMAD ANIQ IDRIS</span>
+                    <span class="logo-sub">Cybersecurity Student — UQ</span>
+                </span>
+            </a>
+
+            <!-- Mobile menu button: JavaScript uses this button to open and close the navigation on small screens. -->
+            <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-navigation">Menu</button>
+
+            <!-- Main navigation: Links the five portfolio pages together. JavaScript marks the current page as active. -->
+            <nav id="main-navigation" class="site-nav" aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="academic.html">Academic Journey</a>
+                <a href="achievements.html">Achievements</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Contact page main content: Shows a contact image and a form for visitors to send a message. -->
+    <main id="main-content" class="page-shell">
+        <!-- Contact section: Contains the visual image, contact form, validation messages, and profile links. -->
+        <section class="contact-layout">
+            <div class="contact-visual">
+                <img src="images/idris_contact_visual.jpg" alt="Portrait of Idris for the contact page">
+            </div>
+
+            <!-- Contact form area: Contains the form fields and messages used by JavaScript validation. -->
+            <section class="contact-form" aria-label="Contact form">
+                <h1>Let's <span class="gold-italic">Connect.</span></h1>
+                <p class="page-intro">
+                    Whether you are discussing a digital project or vintage tailoring, I am always open to meaningful conversations.
+                </p>
+
+                <!-- Contact form: JavaScript checks this form before allowing the success message to appear. -->
+                <form id="contact-form" action="#" method="post" novalidate>
+                    <div class="form-row">
+                        <label for="name">Full Name</label>
+                        <input id="name" name="name" type="text" placeholder="John Doe">
+                        <p class="error-message" id="name-error"></p>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="email">Email Address</label>
+                        <input id="email" name="email" type="email" placeholder="john@example.com">
+                        <p class="error-message" id="email-error"></p>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="4" placeholder="Your inquiry..."></textarea>
+                        <p class="error-message" id="message-error"></p>
+                    </div>
+
+                    <button class="primary-button" type="submit">Send Message</button>
+                    <p class="form-result" id="form-result"></p>
+                </form>
+
+                <div class="contact-links">
+                    <a href="mailto:aniqidris2003@gmail.com">aniqidris2003@gmail.com</a>
+                    <a href="https://www.linkedin.com/in/muhammad-aniq-idris-580b4b29a" target="_blank" rel="noreferrer">LinkedIn Profile</a>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <!-- Shared footer: Shows copyright information and reminds users where attributions are stored. -->
+    <footer class="site-footer">
+        <p>&copy; 2026 Muhammad Aniq Idris Bin Ahmad. Sources and attributions are included in the files folder.</p>
+    </footer>
+
+    <!-- Shared JavaScript file: Adds the mobile menu, active nav state, achievement deck, and form validation. -->
+    <script src="js/script.js"></script>
+</body>
+</html>

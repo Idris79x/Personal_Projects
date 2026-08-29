@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Page setup: Defines metadata, mobile scaling, page title, and the shared CSS file. -->
+    <meta charset="UTF-8">
+    <meta name="author" content="Muhammad Aniq Idris Bin Ahmad">
+    <meta name="description" content="Portfolio homepage for Muhammad Aniq Idris, a cybersecurity student with interests in software, leadership, and fashion.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Idris Portfolio | Home</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Skip link: Lets keyboard users jump straight to the main page content. -->
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- Shared header: Contains the logo, mobile menu button, and main navigation links. -->
+    <header class="site-header">
+        <div class="header-inner">
+            <!-- Logo link: Returns users to the home page. -->
+            <a class="site-logo" href="index.html">
+                <img class="site-logo-icon" src="images/idris_portfolio_logo_transparent.png" alt="Idris logo">
+                <span class="site-logo-copy">
+                    <span class="logo-main">MUHAMMAD ANIQ IDRIS</span>
+                    <span class="logo-sub">Cybersecurity Student — UQ</span>
+                </span>
+            </a>
+
+            <!-- Mobile menu button: JavaScript uses this button to open and close the navigation on small screens. -->
+            <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-navigation">Menu</button>
+
+            <!-- Main navigation: Links the five portfolio pages together. JavaScript marks the current page as active. -->
+            <nav id="main-navigation" class="site-nav" aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="academic.html">Academic Journey</a>
+                <a href="achievements.html">Achievements</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Home page main content: Introduces Idris and links users to the About page through the hero image. -->
+    <main id="main-content" class="page-shell">
+        <!-- Hero section: Shows the main personal introduction and the circular portrait interaction. -->
+        <section class="hero-layout">
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    Crafting Identity<br>
+                    <span class="gold-italic">Through Code &amp; Style.</span>
+                </h1>
+
+                <p class="hero-copy">
+                    I’m Muhammad Aniq Idris Bin Ahmad, a Computer Science student majoring in 
+                    Cybersecurity at The University of Queensland. My work brings together software 
+                    development, cybersecurity, teaching, cultural identity, and personal style.
+                </p>
+
+                <p class="hero-copy">
+                    From building internal applications at PETRONAS Digital Sdn. Bhd. to tutoring 
+                    first-year software innovation students in COMP1100 at UQ, I am shaped by practical 
+                    systems, clear communication, and purposeful design. 
+                </p>
+                
+                <p class="hero-copy">
+                    Beyond technology, my involvement 
+                    in Malay silat and vintage fashion reflects the same values I bring into my work: 
+                    discipline, confidence, attention to detail, and presence.
+                </p>
+            </div>
+
+            <!-- Hero image link: Sends users to the About page when they click the portrait area. -->
+            <a class="hero-visual-link" href="about.html" aria-label="Explore portfolio">
+                <div class="hero-visual" aria-hidden="true">
+                    <div class="hero-circle">
+                        <img src="images/idris_suit_full.jpg" alt="Muhammad Aniq Idris in a suit portrait">
+                    </div>
+                    <!-- Decorative rings: These circles are animated in CSS and do not contain page content. -->
+                    <div class="spin-ring"></div>
+                    <div class="spin-ring-large"></div>
+                    <div class="spin-ring-larger"></div>
+                </div>
+                <span class="hero-visual-label">Explore Portfolio →</span>
+            </a>
+        </section>
+    </main>
+
+    <!-- Shared footer: Shows copyright information and reminds users where attributions are stored. -->
+    <footer class="site-footer">
+        <p>&copy; 2026 Muhammad Aniq Idris Bin Ahmad. Sources and attributions are included in the files folder.</p>
+    </footer>
+
+    <!-- Shared JavaScript file: Adds the mobile menu, active nav state, achievement deck, and form validation. -->
+    <script src="js/script.js"></script>
+</body>
+</html>
